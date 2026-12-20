@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Bike – serwis rowerów i hulajnóg elektrycznych</title>
+  <style>
+    /* Kolory – zmień te trzy wartości, a cała strona zmieni wygląd */
+    :root {
+      --tlo: #eef2f5;
+      --tekst: #14232e;
+      --akcent: #d9480f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--tekst);
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+      /* tło: delikatna kratka z kropek */
+      background-color: var(--tlo);
+      background-image: radial-gradient(#c5d0d8 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+    }
+
+    .wnetrze { max-width: 900px; margin: 0 auto; }
+
+    /* GÓRA STRONY */
+    header {
+      background: var(--tekst);
+      color: #fff;
+      padding: 64px 24px;
+      overflow: hidden;
+    }
+    header .wnetrze {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .tekst-gora { flex: 1 1 340px; }
+    h1 { font-size: 2.5rem; line-height: 1.15; margin: 0 0 14px; }
+    header p { font-size: 1.15rem; margin: 0 0 26px; color: #d5dde3; }
+    .rysunek { flex: 1 1 260px; max-width: 360px; }
+    .rysunek svg { width: 100%; height: auto; }
+
+    .przycisk {
+      display: inline-block;
+      background: var(--akcent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 6px;
+    }
+    .przycisk:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    section { padding: 48px 24px 0; }
+    h2 { font-size: 1.6rem; margin: 0 0 20px; }
+
+    /* CO NAPRAWIAM */
+    .lista-oferta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .lista-oferta li {
+      background: #fff;
+      border: 1px solid #cfd8de;
+      border-radius: 999px;
+      padding: 8px 18px;
+    }
+
+    /* LOGO */
+    .logo {
+      max-width: 900px;
+      margin: 0 auto 44px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .logo svg { width: 44px; height: 44px; flex: none; }
+    .logo .bike { color: var(--akcent); }
+
+    /* CENNIK: JEDNA LISTA USŁUG */
+    .uslugi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .usluga {
+      background: #fff;
+      border-radius: 10px;
+      border-left: 5px solid var(--akcent);
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(20, 35, 46, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .usluga h3 { margin: 0; font-size: 1.1rem; }
+    .usluga span { color: #56697a; font-size: 0.95rem; }
+    .usluga b { margin-top: 8px; font-size: 1.3rem; color: var(--akcent); }
+
+    /* ZDJĘCIA */
+    .zdjecia {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .foto {
+      position: relative;
+      margin: 0;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #d3dce2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: #4b5f6d;
+      font-size: 0.95rem;
+    }
+    .foto img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .foto.ekipa {
+      aspect-ratio: 3 / 2;
+      max-width: 640px;
+    }
+
+    /* JAK TO WYGLĄDA */
+    ol { padding-left: 22px; margin: 0; }
+    ol li { margin-bottom: 10px; }
+
+    /* KONTAKT */
+    footer {
+      margin-top: 56px;
+      padding: 40px 24px;
+      background: var(--tekst);
+      color: #d5dde3;
+    }
+    footer a { color: #fff; }
+    footer p { margin: 0 0 6px; }
+    footer h2 { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- GÓRA STRONY: nazwa i krótki opis -->
+  <header>
+    <!-- LOGO: nazwa firmy (zmień tekst "My Bike", jeśli chcesz inną nazwę) -->
+    <div class="logo">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="24" r="21" stroke-width="5"/><circle cx="24" cy="24" r="14.5" opacity="0.6"/><line x1="28.0" y1="24.0" x2="38.5" y2="24.0"/><line x1="26.8" y1="26.8" x2="34.3" y2="34.3"/><line x1="24.0" y1="28.0" x2="24.0" y2="38.5"/><line x1="21.2" y1="26.8" x2="13.7" y2="34.3"/><line x1="20.0" y1="24.0" x2="9.5" y2="24.0"/><line x1="21.2" y1="21.2" x2="13.7" y2="13.7"/><line x1="24.0" y1="20.0" x2="24.0" y2="9.5"/><line x1="26.8" y1="21.2" x2="34.3" y2="13.7"/><circle cx="24" cy="24" r="4" fill="#d9480f" stroke="none"/></svg>
+      <span>My <span class="bike">Bike</span></span>
+    </div>
+    <div class="wnetrze">
+      <div class="tekst-gora">
+        <h1>Serwis rowerów i hulajnóg elektrycznych</h1>
+        <p>Szybkie i uczciwe naprawy. Twój sprzęt znów będzie jeździł jak nowy.</p>
+        <a class="przycisk" href="#kontakt">Umów naprawę</a>
+      </div>
+      <div class="rysunek">
+        <svg viewBox="0 0 300 160" fill="none" stroke="#ffffff" stroke-width="4"
+             stroke-linecap="round" stroke-linejoin="round" role="img"
+             aria-label="Rysunek roweru">
+          <circle cx="60" cy="105" r="42" opacity="0.85"/>
+          <circle cx="240" cy="105" r="42" opacity="0.85"/>
+          <path d="M60 105 L130 105 L108 52 Z"/>
+          <path d="M130 105 L205 52 L108 52"/>
+          <path d="M205 52 L240 105"/>
+          <path d="M205 52 L196 34 L222 34"/>
+          <path d="M98 46 L122 46"/>
+          <circle cx="130" cy="105" r="6" stroke="#d9480f"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- CO NAPRAWIAM -->
+  <section>
+    <div class="wnetrze">
+      <h2>Co naprawiam</h2>
+      <ul class="lista-oferta">
+        <li>Rowery miejskie</li>
+        <li>Rowery górskie</li>
+        <li>Rowery dziecięce</li>
+        <li>Rowery elektryczne</li>
+        <li>Hulajnogi elektryczne</li>
+        <li>Przeglądy przed sezonem</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CENNIK: wpisz swoje ceny zamiast 00 zł -->
+  <section>
+    <div class="wnetrze">
+      <h2>Cennik</h2>
+      <div class="uslugi">
+        <div class="usluga">
+          <h3>Wymiana dętki lub opony</h3>
+          <span>rower i hulajnoga</span>
+          <b>od 40 zł</b>
+        </div>
+        <div class="usluga">
+          <h3>Regulacja hamulców</h3>
+          <span>rower i hulajnoga</span>
+          <b>od 40 zł</b>
+        </div>
+        <div class="usluga">
+          <h3>Regulacja przerzutek</h3>
+          <span>rower</span>
+          <b>od 30 zł</b>
+        </div>
+        <div class="usluga">
+          <h3>Przegląd i smarowanie</h3>
+          <span>rower i hulajnoga</span>
+          <b>od 70 zł</b>
+        </div>
+        <div class="usluga">
+          <h3>Bateria i elektryka</h3>
+          <span>rower i hulajnoga elektryczna</span>
+          <b>od 120 zł</b>
+        </div>
+        <div class="usluga">
+          <h3>Inne usterki</h3>
+          <span>cena po obejrzeniu sprzętu</span>
+          <b>wycena</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZDJĘCIA: wrzuć swoje zdjęcia do tego samego folderu co ta strona
+       i nazwij je dokładnie: zdjecie1.jpg, zdjecie2.jpg, zdjecie3.jpg, zdjecie4.jpg
+       oraz ekipa.jpg (zdjęcie całej ekipy) -->
+  <section>
+    <div class="wnetrze">
+      <h2>Z warsztatu</h2>
+      <div class="zdjecia">
+        <figure class="foto">
+          Tu pojawi się zdjęcie (plik zdjecie1.jpg)
+          <img src="zdjecie1.jpg" alt="Zdjęcie z warsztatu 1" onerror="this.remove()">
+        </figure>
+        <figure class="foto">
+          Tu pojawi się zdjęcie (plik zdjecie2.jpg)
+          <img src="zdjecie2.jpg" alt="Zdjęcie z warsztatu 2" onerror="this.remove()">
+        </figure>
+        <figure class="foto">
+          Tu pojawi się zdjęcie (plik zdjecie3.jpg)
+          <img src="zdjecie3.jpg" alt="Zdjęcie z warsztatu 3" onerror="this.remove()">
+        </figure>
+        <figure class="foto">
+          Tu pojawi się zdjęcie (plik zdjecie4.jpg)
+          <img src="zdjecie4.jpg" alt="Zdjęcie z warsztatu 4" onerror="this.remove()">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wnetrze">
+      <h2>Nasza ekipa</h2>
+      <figure class="foto ekipa">
+        Tu pojawi się zdjęcie ekipy (plik ekipa.jpg)
+        <img src="ekipa.jpg" alt="Nasza trzyosobowa ekipa" onerror="this.remove()">
+      </figure>
+    </div>
+  </section>
+
+  <!-- JAK TO WYGLĄDA -->
+  <section>
+    <div class="wnetrze">
+      <h2>Jak to wygląda</h2>
+      <ol>
+        <li>Dzwonisz lub piszesz i opisujesz, co się zepsuło.</li>
+        <li>Przynosisz sprzęt, a ja mówię, ile będzie kosztować naprawa.</li>
+        <li>Naprawiam dopiero po Twojej zgodzie na cenę.</li>
+        <li>Dostajesz wiadomość, że sprzęt jest gotowy do odbioru.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- KONTAKT: wpisz swoje dane -->
+  <footer id="kontakt">
+    <div class="wnetrze">
+      <h2>Kontakt</h2>
+      <p>Telefon: 000 000 000</p>
+      <p>E-mail: <a href="mailto:twoj@adres.pl">twoj@adres.pl</a></p>
+      <p>Adres: ulica 00, miasto</p>
+      <p>Godziny: pon.–pt. 00:00–00:00</p>
+    </div>
+  </footer>
+
+</body>
+</html>
